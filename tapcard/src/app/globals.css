@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Phetsarath";
+  src: url("/fonts/Phetsarath-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Phetsarath";
+  src: url("/fonts/Phetsarath-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Lao";
+  src: url("/fonts/NotoSansLao-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Lao";
+  src: url("/fonts/NotoSansLao-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-brand: #ff5722;
+  --color-brand-deep: #e64a19;
+  --color-ink: #303942;
+  --color-surface: #f7f4ef;
+  --color-white: #ffffff;
+  --color-muted: #5c6770;
+  --color-wash: #fff3ee;
+  --color-danger: #9b1c1c;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.9rem;
+  --radius-lg: 1.4rem;
+  --font-heading: "Phetsarath", "Noto Sans Lao", sans-serif;
+  --font-sans: "Noto Sans Lao", sans-serif;
+  --font-lao: "Noto Sans Lao", sans-serif;
+}
+
+@theme inline {
+  --color-brand: var(--color-brand);
+  --color-brand-deep: var(--color-brand-deep);
+  --color-ink: var(--color-ink);
+  --color-surface: var(--color-surface);
+  --color-muted: var(--color-muted);
+  --color-wash: var(--color-wash);
+  --color-danger: var(--color-danger);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  background: var(--color-ink);
+  color: white;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  z-index: 50;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--color-ink);
+  color: white;
+}
+
+.btn-brand {
+  background: var(--color-brand-deep);
+  color: white;
+}
+
+.btn-ghost {
+  background: var(--color-wash);
+  color: var(--color-ink);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field input,
+.field textarea,
+.field select {
+  min-height: 44px;
+  border: 1px solid #d7d1c8;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  background: white;
+  color: var(--color-ink);
+}
+
+.field textarea {
+  min-height: 7rem;
+}
+
+.card-shell {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 40px rgba(48, 57, 66, 0.08);
+}

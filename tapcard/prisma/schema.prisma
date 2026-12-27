@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  owner
+  operator
+}
+
+enum SubscriptionStatus {
+  try
+  yearly
+  expired
+}
+
+enum LeadStatus {
+  new
+  contacted
+  customer
+  passed
+}
+
+enum LayoutPreset {
+  centered
+  left
+  banner
+}
+
+enum DesignRequestStatus {
+  new
+  reviewing
+  done
+  declined
+}
+
+model User {
+  id                 String             @id @default(cuid())
+  email              String             @unique
+  passwordHash       String
+  name               String
+  role               Role               @default(owner)
+  subscriptionStatus SubscriptionStatus @default(try)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  sessions           Session[]
+  resetTokens        PasswordResetToken[]
+  cards              Card[]
+  designRequests     DesignRequest[]
+  subscriptions      Subscription[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+}
+
+model Card {
+  id           String       @id @default(cuid())
+  userId       String
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug         String       @unique
+  fullName     String
+  nameLao      String?
+  jobTitle     String?
+  company      String?
+  city         String?
+  bio          String?      @db.Text
+  email        String?
+  phone        String?
+  whatsapp     String?
+  website      String?
+  address      String?
+  avatarKey    String?
+  bannerKey    String?
+  socialLinks  Json?
+  layout       LayoutPreset @default(centered)
+  brandColor   String       @default("#FF5722")
+  inkColor     String       @default("#303942")
+  surfaceColor String       @default("#F7F4EF")
+  isPublished  Boolean      @default(false)
+  viewCount    Int          @default(0)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  leads        Lead[]
+  designRequests DesignRequest[]
+
+  @@index([userId])
+}
+
+model Lead {
+  id        String     @id @default(cuid())
+  cardId    String
+  card      Card       @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  name      String
+  email     String?
+  phone     String?
+  company   String?
+  note      String?    @db.Text
+  status    LeadStatus @default(new)
+  createdAt DateTime   @default(now())
+
+  @@index([cardId, createdAt])
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  message   String?  @db.Text
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+}
+
+model DesignRequest {
+  id           String              @id @default(cuid())
+  userId       String
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cardId       String?
+  card         Card?               @relation(fields: [cardId], references: [id], onDelete: SetNull)
+  notes        String              @db.Text
+  status       DesignRequestStatus @default(new)
+  quotedAmount Decimal?            @db.Decimal(10, 2)
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+}
+
+model Subscription {
+  id        String             @id @default(cuid())
+  userId    String
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      SubscriptionStatus
+  startsAt  DateTime
+  endsAt    DateTime
+  createdAt DateTime           @default(now())
+
+  @@index([userId])
+}
