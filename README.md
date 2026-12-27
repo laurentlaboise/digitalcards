@@ -1,5 +1,7 @@
 # TapCard
 
+The current product app is [`tapcard/`](./tapcard/): one Next.js stack for marketing, public QR cards, and the customer dashboard. The NestJS API and `digital-card-platform` folders below are the previous dual stack and are kept only as a feature checklist.
+
 A multi-tenant SaaS platform for digital NFC business cards. Enables professionals and organizations to create, share, and manage smart contact profiles with physical NFC hardware, analytics, and lead capture.
 
 **Product:** TapCard · **Site:** tapcard.asia · **Repo:** `laurentlaboise/digitalcards`
