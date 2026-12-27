@@ -2,9 +2,10 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { honeypotFilled, inquirySchema } from "@/lib/validation";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
+import { absoluteAppUrl } from "@/lib/app-url";
 
 export async function POST(request: Request) {
-  const dest = new URL("/get-customers", request.url);
+  const dest = absoluteAppUrl("/get-customers");
   const limited = rateLimit(clientKey(request, "inquiry"), 8, 10 * 60 * 1000);
   if (!limited.ok) {
     dest.searchParams.set("sent", "error");

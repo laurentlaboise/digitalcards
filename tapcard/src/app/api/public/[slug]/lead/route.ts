@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { honeypotFilled, leadSchema } from "@/lib/validation";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { logEvent } from "@/lib/log";
+import { absoluteAppUrl } from "@/lib/app-url";
 
 export async function POST(
   request: Request,
@@ -10,7 +11,7 @@ export async function POST(
 ) {
   const { slug } = await context.params;
   const limited = rateLimit(clientKey(request, "lead"), 12, 10 * 60 * 1000);
-  const cardUrl = new URL(`/card/${slug}`, request.url);
+  const cardUrl = absoluteAppUrl(`/card/${slug}`);
   if (!limited.ok) {
     cardUrl.searchParams.set("lead", "error");
     return NextResponse.redirect(cardUrl, 303);
